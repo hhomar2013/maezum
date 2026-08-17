@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "884792614777",
+    "firebase_url": "https://maezum-a41d5-default-rtdb.firebaseio.com",
+    "project_id": "maezum-a41d5",
+    "storage_bucket": "maezum-a41d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:884792614777:android:63760c38e32abff2a3d9a8",
+        "android_client_info": {
+          "package_name": "com.example.maezum"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHEDCSJ2Wq0vAFKvuvJQyLg5_no9MgV1c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
