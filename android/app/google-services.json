@@ -8,9 +8,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:884792614777:android:63760c38e32abff2a3d9a8",
+        "mobilesdk_app_id": "1:884792614777:android:11aa557f0976a6baa3d9a8",
         "android_client_info": {
-          "package_name": "com.example.maezum"
+          "package_name": "com.maezum.app"
         }
       },
       "oauth_client": [],

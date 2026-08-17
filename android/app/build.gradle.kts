@@ -22,7 +22,7 @@ dependencies {
 }
 
 android {
-    namespace = "com.example.maezum"
+    namespace = "com.maezum.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -37,7 +37,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.maezum"
+        applicationId = "com.maezum.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

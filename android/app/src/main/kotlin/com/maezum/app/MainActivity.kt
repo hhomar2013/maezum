@@ -1,4 +1,4 @@
-package com.example.maezum
+package com.maezum.app
 
 import io.flutter.embedding.android.FlutterActivity
 
