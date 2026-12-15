@@ -12,3 +12,4 @@ app_id: e0876c36-439e-4104-a411-0fc06510824c
 # https://pub.dev/packages/shorebird_code_push
 # Uncomment the following line to disable automatic updates.
 # auto_update: false
+flutter_version: 3.35.4
