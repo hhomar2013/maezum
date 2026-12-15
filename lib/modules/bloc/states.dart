@@ -166,3 +166,12 @@ class getTotalCheefCart extends AppStates {
   getTotalCheefCart(this.total);
 }
 
+class AppErrorProductsState extends AppStates {
+  final String error;
+  AppErrorProductsState(this.error);
+}
+
+class TipsErrorState extends AppStates {
+  final String error;
+  TipsErrorState(this.error);
+}

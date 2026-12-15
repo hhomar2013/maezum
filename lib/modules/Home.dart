@@ -2,8 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fade_shimmer/fade_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:maezum/modules/bloc/cubit.dart';
+// import 'package:flutter_html/flutter_html.dart';
+// import 'package:maezum/modules/bloc/cubit.dart';
 import 'package:maezum/modules/bloc/HomeCubit.dart';
 import 'package:maezum/modules/bloc/HomeStates.dart';
 
@@ -27,42 +27,9 @@ class Home extends StatelessWidget {
         final paymentMethodsTitle = cubit.paymentMethodsTitle;
         final paymentMethods = cubit.paymentMethods;
         if (state is HomeAppLoadingState) {
-          // return Scaffold(body: Center(child: CircularProgressIndicator()));
-          ///
-          return Scaffold(
-            body: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                FadeShimmer(
-                  height: 8,
-                  width: 150,
-                  radius: 4,
-                  millisecondsDelay: 0,
-                  fadeTheme: FadeTheme.light,
-                ),
-                SizedBox(height: 8),
-                FadeShimmer(
-                  height: 8,
-                  width: 170,
-                  radius: 4,
-                  millisecondsDelay: 300, // 300ms delay
-                  fadeTheme: FadeTheme.light,
-                ),
-                SizedBox(height: 8),
-                FadeShimmer(
-                  height: 8,
-                  width: 120,
-                  radius: 4,
-                  millisecondsDelay: 600, // 600ms delay
-                  fadeTheme: FadeTheme.light,
-                ),
-              ],
-            ),
-          );
+          return Scaffold(body: Center(child: CircularProgressIndicator()));
         }
         if (state is HomeAppErrorState) {
-          print("${state.error}");
           return Scaffold(
             body: Center(child: Text("${state.error.toString()}")),
           );

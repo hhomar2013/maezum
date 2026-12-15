@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:maezum/models/vendor_story_model.dart';
 import 'package:maezum/modules/bloc/cubit.dart';
 import 'package:maezum/modules/bloc/states.dart';
-import 'package:maezum/modules/home/widgets/CheefsWidget.dart';
 import 'package:maezum/modules/home/widgets/PaymentWidget.dart';
 import 'package:maezum/modules/home/widgets/faqWidget.dart';
 import 'package:maezum/modules/home/widgets/joinUs.dart';
@@ -12,7 +11,6 @@ import 'package:maezum/modules/home/widgets/slidersWidget.dart';
 import 'package:maezum/modules/home/widgets/tips.dart';
 import 'package:maezum/modules/home/widgets/torathCheefs.dart';
 import 'package:maezum/modules/vendors_status/StoryWrapperScreen.dart';
-import 'package:maezum/modules/vendors_status/status_details_screen.dart';
 import 'package:maezum/modules/widgets/SctionTitle.dart';
 import 'package:maezum/shared/components/AppTitleWidget.dart';
 import 'package:maezum/shared/util/size_config.dart';
@@ -27,18 +25,34 @@ class HomeScreen extends StatelessWidget {
       builder: (context, state) {
         var cubit = AppCubit.get(context);
 
-        // التحقق من حالة التحميل
-        if (state is AppLoadingState) {
+        final hasData = cubit.slidersList.isNotEmpty;
+
+        if (state is AppLoadingState && !hasData) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator(color: Colors.amber)),
           );
         }
 
-        // استخراج البيانات من الكيوبت لسهولة الاستخدام وتقليل طول الأسطر
-        final vendorsStatus = cubit.vendorSotry ?? [];
-        final sliders = cubit.slidersList;
-        final vendors = cubit.vendors;
+        if (state is HomeAppErrorState && !hasData) {
+          return Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('حدث خطأ أثناء تحميل البيانات'),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: cubit.getHomeSection,
+                    child: const Text('إعادة المحاولة'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
 
+        final vendorsStatus = cubit.vendorSotry;
+        final sliders = cubit.slidersList;
         return Scaffold(
           appBar: AppBar(
             surfaceTintColor: Colors.transparent,
@@ -57,16 +71,16 @@ class HomeScreen extends StatelessWidget {
                     cubit.changeSelectedCategory(0);
                   },
                   child: CustomScrollView(
-                    physics: const BouncingScrollPhysics(),
+                    physics: const BouncingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
                     slivers: [
-                      // 1. السلايدر
                       SliverToBoxAdapter(child: SlidersWidget(sliders)),
 
                       SliverToBoxAdapter(
                         child: SizedBox(height: SizeConfig.defaultSize! * .1),
                       ),
 
-                      // 3. النصائح والـ Tips
                       SliverToBoxAdapter(
                         child: TipsScreen(cubit.tipTile, cubit.mainTip),
                       ),
@@ -137,7 +151,7 @@ class HomeScreen extends StatelessWidget {
                             fit: BoxFit.cover,
                             width: double.infinity,
                             height:
-                                SizeConfig.defaultSize! *
+                            SizeConfig.defaultSize! *
                                 2.5, // تم استبدال الحساب المعقد بارتفاع ثابت أوضح
                           ),
                         ),
@@ -188,7 +202,7 @@ class HomeScreen extends StatelessWidget {
                       color: Colors.white,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withValues(alpha: 0.05),
                           blurRadius: 5,
                           offset: const Offset(0, 2),
                         ),
@@ -209,12 +223,12 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildStoryCircle(
-    BuildContext context,
-    List<VendorStory> allVendors,
-    int index,
-  ) {
+      BuildContext context,
+      List<VendorStory> allVendors,
+      int index,
+      ) {
     final vendor =
-        allVendors[index]; // هنجيب بيانات الشيف الحالي من القائمة بالـ index
+    allVendors[index]; // هنجيب بيانات الشيف الحالي من القائمة بالـ index
 
     return GestureDetector(
       onTap: () {
@@ -241,9 +255,12 @@ class HomeScreen extends StatelessWidget {
               child: CircleAvatar(
                 radius: 32,
                 backgroundColor: Colors.grey[100],
-                backgroundImage: CachedNetworkImageProvider(
-                  vendor.vendorLogo ?? '',
-                ),
+                backgroundImage: (vendor.vendorLogo ?? '').isNotEmpty
+                    ? CachedNetworkImageProvider(vendor.vendorLogo!)
+                    : null,
+                child: (vendor.vendorLogo ?? '').isEmpty
+                    ? const Icon(Icons.storefront, color: Colors.grey)
+                    : null,
               ),
             ),
             const SizedBox(height: 6),

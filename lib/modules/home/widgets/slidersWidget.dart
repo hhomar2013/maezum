@@ -16,6 +16,7 @@ class SlidersWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
+    print('hey');
     return Container(
       height: size.height > 700 ? 400 : 100,
       decoration: BoxDecoration(

@@ -1,3 +1,4 @@
+
 class SlidersModel {
   final int id;
   final String image;
@@ -11,12 +12,15 @@ class SlidersModel {
     required this.status,
   });
 
+  bool get isActive => status == '1';
+
   factory SlidersModel.fromJson(Map<String, dynamic> json) {
     return SlidersModel(
-      id: json['id'],
-      image: json['image'],
-      url: json['url'],
-      status: json['status'].toString(),
+      id: int.tryParse(json['id'].toString()) ?? 0,
+      image: json['image']?.toString() ?? '',
+      url: json['url']?.toString(),
+      status: json['status']?.toString() ?? '0',
     );
   }
 }
+ 

@@ -46,9 +46,7 @@ class CacheHelper {
     return sharedPreferences.getString(key) ?? 'false';
   }
 
-  static int getIntData({
-    required String key
-}){
-  return sharedPreferences.getInt(key) ?? 0;
+  static int getIntData({required String key}) {
+    return sharedPreferences.getInt(key) ?? 0;
   }
 }

@@ -1,18 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:maezum/models/HomeTitleModel.dart';
+import 'package:maezum/models/home_title_model.dart';
 import 'package:maezum/modules/bloc/cubit.dart';
-import 'package:maezum/modules/bloc/states.dart';
-import 'package:maezum/modules/bottomBarScreens/cheefs_screen.dart';
 import 'package:maezum/modules/widgets/SctionTitle.dart';
-import 'package:maezum/modules/widgets/toast.dart';
-import 'package:maezum/shared/components/constant.dart';
 import 'package:maezum/shared/util/size_config.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:maezum/shared/components/constant.dart';
-import 'package:toastification/toastification.dart';
+
 
 class CheefWidget extends StatelessWidget {
   final List<dynamic> vendors;

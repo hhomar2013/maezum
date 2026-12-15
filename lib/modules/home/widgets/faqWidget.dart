@@ -1,7 +1,7 @@
 import 'package:disclosure/disclosure.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:maezum/models/HomeTitleModel.dart';
+import 'package:maezum/models/home_title_model.dart';
 import 'package:maezum/modules/bloc/states.dart';
 import 'package:maezum/modules/home/widgets/all_faq_screen.dart';
 import 'package:maezum/modules/widgets/SctionTitle.dart';
@@ -15,11 +15,12 @@ class FaqWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sectionTitle = title.isNotEmpty ? title.first.nameAr : '';
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          SectionTitleScreen(title: title.first.nameAr),
+          SectionTitleScreen(title: sectionTitle),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: ListView.builder(

@@ -98,7 +98,7 @@ class JoinUsScreen extends StatelessWidget {
                                 SizedBox(height: 16),
                                 CustomInputText(
                                   controller: vendor_email_controller,
-                                  textType: TextInputType.emailAddress,
+                                  keyboardType: TextInputType.emailAddress,
                                   obscureText: false,
                                   decoration: InputDecoration(
                                     prefixIcon: Icon(Icons.email_outlined),

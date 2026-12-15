@@ -1,6 +1,5 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:maezum/models/HomeTitleModel.dart';
+import 'package:maezum/models/home_title_model.dart';
 import 'package:maezum/models/MainTipModel.dart';
 import 'package:maezum/models/PaymentMethodsModel.dart';
 import 'package:maezum/models/slidersModel.dart';
@@ -25,7 +24,7 @@ class HomeCubit extends Cubit<HomeStates> {
 
   Future<void> getHomePage() async {
     emit(HomeAppLoadingState());
-    try {
+    // try {
       final value = await DioHelper.getData(url: "/home-page-sections");
       final List slidersJson = value.data['data']['sliders'];
       final List tipJson = value.data['data']['tips']['tip_title'];
@@ -41,7 +40,10 @@ class HomeCubit extends Cubit<HomeStates> {
           value.data['data']['paymentMethods']['payment_methods_title'];
       final List paymentMethodsJson =
           value.data['data']['paymentMethods']['paymentMethods'];
-      slidersList = slidersJson.map((e) => SlidersModel.fromJson(e)).toList();
+      slidersList = slidersJson
+          .map((e) => SlidersModel.fromJson(e))
+          .where((s) => s.isActive && s.image.isNotEmpty)
+          .toList();
       tipTile = tipJson.map((e) => HomeTitleModel.fromJson(e)).toList();
       storeTitle = storesTitleJson
           .map((e) => HomeTitleModel.fromJson(e))
@@ -61,9 +63,12 @@ class HomeCubit extends Cubit<HomeStates> {
           .map((e) => PaymentMethodsModel.fromJson(e))
           .toList();
       emit(HomeAppLoadedState());
-    } catch (error) {
-      print("${error.toString()}");
-      emit(HomeAppErrorState(error.toString()));
-    }
+    // } catch (error) {
+    //   print("${error.toString()}");
+    //   emit(HomeAppErrorState(error.toString()));
+    // }
+
+    print("home sections : ${value.data}");
   }
 }
+

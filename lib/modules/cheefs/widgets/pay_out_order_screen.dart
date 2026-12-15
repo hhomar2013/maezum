@@ -12,7 +12,7 @@ class PayOutOrderScreen extends StatefulWidget {
   final Map<dynamic, dynamic>? chef;
   final List<PaymentMethodsModel> paymentMethods;
 
-  PayOutOrderScreen(this.chef, this.paymentMethods, {super.key});
+  const PayOutOrderScreen(this.chef, this.paymentMethods, {super.key});
 
   @override
   State<PayOutOrderScreen> createState() => _PayOutOrderScreenState();
@@ -29,7 +29,7 @@ class _PayOutOrderScreenState extends State<PayOutOrderScreen> {
     required int customerId,
     required int cheefId,
     required int paymentId,
-    required String TotalPrice,
+    required String totalPrice,
   }) async {
     if (selectedId == null) return false;
 
@@ -40,7 +40,7 @@ class _PayOutOrderScreenState extends State<PayOutOrderScreen> {
           "customer_id": customerId,
           "vendor_id": cheefId,
           "payment_method_id": paymentId,
-          "total_price": TotalPrice,
+          "total_price": totalPrice,
           "status": "paid",
         },
         options: Options(headers: {"Authorization": "Bearer $tokenCustomer"}),
@@ -54,7 +54,8 @@ class _PayOutOrderScreenState extends State<PayOutOrderScreen> {
 
   /// ====== OPEN WHATSAPP ======
   Future<void> openWhatsApp(String phone) async {
-    final uri = Uri.parse("https://wa.me/$phone");
+    final cleanPhone = phone.replaceAll('+', '').replaceAll(' ', '');
+    final uri = Uri.parse("https://wa.me/$cleanPhone");
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
@@ -152,7 +153,7 @@ class _PayOutOrderScreenState extends State<PayOutOrderScreen> {
                                       cheefId: widget.chef?['id'],
                                       customerId: userId,
                                       paymentId: selectedId ?? 1,
-                                      TotalPrice: totalPrice,
+                                      totalPrice: totalPrice,
                                     );
 
                                     if (success) {

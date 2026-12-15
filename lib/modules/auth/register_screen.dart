@@ -110,7 +110,7 @@ class RegisterScreen extends StatelessWidget {
                       ElevatedButton.icon(
                         icon: Icon(Icons.login_outlined),
                         onPressed: () {
-                          cubitLogin.register(context, email: emailController.text,
+                          cubitLogin.register( email: emailController.text,
                               password: passwordController.text,
                               phone: registerPhoneController.text,
                               address: registerAddressController.text,
